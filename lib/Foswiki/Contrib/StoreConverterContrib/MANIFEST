@@ -1,0 +1,9 @@
+!noci
+data/System/StoreConverterContrib.txt 0644
+lib/Foswiki/Contrib/StoreConverterContrib/Config.spec 0644
+lib/Foswiki/Contrib/StoreConverterContrib/Core.pm 0644
+lib/Foswiki/Contrib/StoreConverterContrib/DEPENDENCIES 0644
+lib/Foswiki/Contrib/StoreConverterContrib/MANIFEST 0644
+lib/Foswiki/Contrib/StoreConverterContrib.pm 0644
+tools/convertStore 0755
+tools/virtualhosts-convertStore 0755
