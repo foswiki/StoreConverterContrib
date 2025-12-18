@@ -457,7 +457,7 @@ sub convertAttachment {
 
   my @revs = $it->all;
   my $maxRev = $revs[0];
-  $this->writeInfo(1, "### ($stats->{_attachmentIndex}/".$stats->{totalAttachments}{$web."::".$topic}.") - processing attachment $attachment on $web.$topic with $maxRev revision(s)");
+  #$this->writeInfo(1, "### ($stats->{_attachmentIndex}/".$stats->{totalAttachments}{$web."::".$topic}.") - processing attachment $attachment on $web.$topic with $maxRev revision(s)");
 
   foreach my $rev (reverse @revs) {
     #$this->writeInfo(2, "... version $rev/$maxRev of $attachment at $web.$topic");
@@ -465,8 +465,6 @@ sub convertAttachment {
     my $revInfo = $meta->getRevisionInfo($attachment, $rev);
     $revInfo->{author} = _decodeCuid($revInfo->{author}) 
       if $this->{_normalizeCuids};
-
-print STDERR "author=$revInfo->{author}\n";
 
     my $fh = $meta->openAttachment($attachment, '<', version => $rev);
     my $data = do { local $/; <$fh> };
