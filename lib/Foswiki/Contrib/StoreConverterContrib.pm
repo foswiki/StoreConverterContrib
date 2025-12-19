@@ -24,7 +24,7 @@ package Foswiki::Contrib::StoreConverterContrib;
 use strict;
 use warnings;
 
-our $VERSION = '0.01';
+our $VERSION = '1.00';
 our $RELEASE = '%$RELEASE%';
 our $SHORTDESCRIPTION = 'Copy and Convert different Store Implementations';
 our $LICENSECODE = '%$LICENSECODE%';

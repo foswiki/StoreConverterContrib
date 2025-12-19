@@ -1,12 +1,120 @@
-%META:TOPICINFO{author="ProjectContributor" date="1420222138" format="1.1" version="1"}%
+%META:TOPICINFO{author="ProjectContributor" date="1766149171" format="1.1" version="1"}%
 ---+!! %TOPIC%
 %FORMFIELD{"Description"}%
 
 %TOC%
 
+---++ Description
+
+<nop>%TOPIC% allows to copy, recode and convert content. It is mainly used to convert content
+between different storage engines such as RCSStoreContrib, RcsFastStoreContrib, PlainFileStoreContrib
+and FileStoreContrib. Each of them have slightly different storage formats. This extension allows
+you to migrate data between different implementations. In addition character encodings can be migrated
+while doing so. For example you may convert data from an old Foswiki-1.1.9er install using <nop>PlainFileStoreContrib
+and iso-8859-15 to a new Foswiki-2.1.0er with a <nop>FileStoreContrib and utf-8 encoding. Further releases
+will implement remapping user IDs between both systems while converting the content.
+
+There have been two other tools to convert or copy content, CharsetConverterContrib and Foswiki's own =bulk_copy.pl=
+script shipped in the =tools/= directory of your installation. <nop>%TOPIC% replaces them both. Additionally,
+<nop>%TOPIC% is capable of migrating large amounts of content much faster than =bulk_copy.pl= by distributing
+the conversion on multiple threads. 
+
 ---++ Usage
 
----++ Examples
+There is a single REST service called =convertStore= taking the following parameters:
+
+| *Parameter* | *Description* | *Default* |
+| verbose | switch on/off verbose output | off | 
+| quiet | no output | off |
+| dry | dont perform any changes, only iterate over the selected content | off |
+| procs | number of processes to spread work on | 1 |
+| oldStore | old store implementation | ={Store}{Implementation}= |
+| oldEncoding | old charset encoding | ={Store}{Encoding}= or utf-8 |
+| oldDataDir |  topics directory used with the old store | ={DataDir}= |
+| oldPubDir | attachments directory used with the old store | ={PubDir}= |
+| newStore | new store implementation | ={Store}{Implementation}= |
+| newEncoding  | new charset encoding | ={Store}{Encoding}= or utf-8 |
+| newDataDir | topics directory used with the new store | ={DataDir}= |
+| newPubDir | attachments directory used with the new store | ={PubDir}= |
+| web | web to be converted | _all webs_ |
+| includeWeb | regular expressions web must match to be converted | |
+| excludeWeb | regular expression web must not match | |
+| includeTopic | regular expression web.topics must match to be converted | |
+| excludeTopic | regular expression web.topics must not match | |
+
+---++ Example
+
+First, create a target directory where the newly created data will be stored:
+
+<verbatim>
+mkdir /var/www/foswiki/working/FileStore/
+</verbatim>
+
+Perform an initial dry run on a single web:
+
+<verbatim>
+cd /var/www/foswiki/tools
+./convertStore \
+  verbose=on \
+  dry=on \
+  newStore=Foswiki::Store::File \
+  newDataDir=/var/www/foswiki/working/FileStore/data \
+  newPubDir=/var/www/foswiki/working/FileStore/pub \
+  web="Sandbox" \
+</verbatim>
+
+Note the old store settings is taken from the current values in your site's configuration in =LocalSite.cfg=.
+If you are migrating from a different foswiki engine located in =/var/www/foswiki-old/= using an iso-8859-15 file encoding try:
+
+<verbatim>
+cd /var/www/foswiki/tools
+./convertStore \
+  verbose=on \
+  dry=on \
+  newStore=Foswiki::Store::File \
+  newDataDir=/var/www/foswiki/working/FileStore/data \
+  newPubDir=/var/www/foswiki/working/FileStore/pub \
+  oldStore=Foswiki::Store::PlainFile \
+  oldEncoding="iso-8859-15" \
+  oldDataDir="/var/www/foswiki-old/data" \
+  oldPubDir="/var/www/foswiki-old/pub" \
+  excludeWeb='^(System|Sandbox.*|Trash.*|)$' \
+  excludeTopic='^.*\.(WebStatistics|SitePreferences|WebPreferences)$'\
+</verbatim>
+
+This time we run a test on all of the old content except the System, Sandbox and Trash webs and
+excluding <nop>SitePreferences and <nop>WebPreferences as these most probably need extra care moving
+between both installs.
+
+If the dry run works fine try switching off the =dry= flag in order to create the target data in =...working/FileStore/=.
+Find the new content in the subdirectories there.
+
+If your server is enough spare resources you can enable the =procs= parameter to distribute the conversion process on
+multiple threads. For example a server with 12 CPUs can very well cope with:
+
+<verbatim>./convertStore ... procs=12 ...</verbatim>
+
+---++ <nop>Support for <nop>VirtualHostingContrib
+
+If you are running a Foswiki farm based on <nop>VirtualHostingContrib, please use the
+=virtualhosts-convertStore= service instead. You might need to convert each host individually specifying the output directory:
+
+<verbatim>
+cd /var/www/foswiki/tools
+./virtualhosts-convertStore \
+   host=domain1 \
+   ...
+   oldDataDir=/var/wwww/vhosts/domain1/data \
+   oldPubDir=/var/wwww/vhosts/domain1/pub \
+
+   newDataDir=/var/wwww/vhosts/domain1/working/FileStore/data \
+   newPubDir=/var/wwww/vhosts/domain1/working/FileStore/pub \
+   ...
+</verbatim>
+
+Note that by now you _only_ created the content in a working directory were it isn't used yet. While <nop>%TOPIC% is used
+to do the "heavy lifting" for you, it is up to you to finally swap =data/= and =pub/= directories and finally configure
+the ={Store}{Implementation} = 'Foswiki::Store::File'= or any other target storage engine you might want to use.
 
 ---++ Installation Instructions
 %$INSTALL_INSTRUCTIONS%
@@ -17,7 +125,7 @@
 ---++ Change History
 
 %TABLE{columnwidths="7em" tablewidth="100%"}%
-| | |
+|  19 Dec 2025 | initial release |
 
 %META:FORM{name="PackageForm"}%
 %META:FIELD{name="Author" title="Author" value="MichaelDaum"}%

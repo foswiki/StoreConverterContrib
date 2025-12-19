@@ -79,8 +79,8 @@ available parameters:
    * web: web to be converted (default all webs)
    * includeWeb: regular expressions web must match to be converted (default undefined)
    * excludeWeb: regular expression web must not match (default undefined)
-   * includeTopic: regular expression topics musht match to be converted (default undefined)
-   * excludeTopi: regular expression topics musht not match (default undefined)c
+   * includeTopic: regular expression web.topics must match to be converted (default undefined)
+   * excludeTopic: regular expression web.topics must not match (default undefined)c
 
 =cut
 
