@@ -1,4 +1,4 @@
-%META:TOPICINFO{author="ProjectContributor" date="1766149171" format="1.1" version="1"}%
+%META:TOPICINFO{author="ProjectContributor" date="1773856104" format="1.1" version="1"}%
 ---+!! %TOPIC%
 %FORMFIELD{"Description"}%
 
@@ -125,6 +125,7 @@ the ={Store}{Implementation} = 'Foswiki::Store::File'= or any other target stora
 ---++ Change History
 
 %TABLE{columnwidths="7em" tablewidth="100%"}%
+|  18 Mar 2026 | disable page cache when converting stores |
 |  19 Dec 2025 | initial release |
 
 %META:FORM{name="PackageForm"}%
@@ -132,7 +133,7 @@ the ={Store}{Implementation} = 'Foswiki::Store::File'= or any other target stora
 %META:FIELD{name="Version" title="Version" value="%$VERSION%"}%
 %META:FIELD{name="Release" title="Release" value="%$RELEASE%"}%
 %META:FIELD{name="Description" title="Description" value="%$SHORTDESCRIPTION%"}%
-%META:FIELD{name="Copyright" value="2025, MichaelDaum, All Rights Reserved"}%
+%META:FIELD{name="Copyright" value="2025-2026, MichaelDaum, All Rights Reserved"}%
 %META:FIELD{name="License" value="GPL ([[http://www.gnu.org/copyleft/gpl.html][GNU General Public License]])"}%
 %META:FIELD{name="Repository" value="https://github.com/foswiki/%$ROOTMODULE%"}%
 %META:FIELD{name="Home" value="http://foswiki.org/Extensions/%$ROOTMODULE%"}%

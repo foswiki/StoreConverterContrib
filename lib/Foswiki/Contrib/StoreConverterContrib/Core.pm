@@ -1,6 +1,6 @@
 # Extension for Foswiki - The Free and Open Source Wiki, http://foswiki.org/
 #
-# StoreConverterContrib is Copyright (C) 2025 Michael Daum http://michaeldaumconsulting.com
+# StoreConverterContrib is Copyright (C) 2025-2026 Michael Daum http://michaeldaumconsulting.com
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License
@@ -624,6 +624,7 @@ sub writeInfo {
 sub _getDataDir {
   my ($web, $topic) = @_;
 
+  $web =~ s/\./\//g;
   return $Foswiki::cfg{DataDir}.'/'.$web.'/'.$topic.'.txt';
 }
 
