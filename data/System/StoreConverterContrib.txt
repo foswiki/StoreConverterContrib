@@ -1,4 +1,4 @@
-%META:TOPICINFO{author="ProjectContributor" date="1773856104" format="1.1" version="1"}%
+%META:TOPICINFO{author="ProjectContributor" date="1796218141" format="1.1" version="1"}%
 ---+!! %TOPIC%
 %FORMFIELD{"Description"}%
 
@@ -125,6 +125,7 @@ the ={Store}{Implementation} = 'Foswiki::Store::File'= or any other target stora
 ---++ Change History
 
 %TABLE{columnwidths="7em" tablewidth="100%"}%
+|  30 Nov 2026 | keep attachment dates of old revisions |
 |  18 Mar 2026 | disable page cache when converting stores |
 |  19 Dec 2025 | initial release |
 

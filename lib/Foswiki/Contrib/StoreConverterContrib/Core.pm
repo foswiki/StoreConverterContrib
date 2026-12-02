@@ -484,6 +484,7 @@ sub convertAttachment {
       stream => $fh,
       file => $fh->filename,
       filesize => $size,
+      filedate => $revInfo->{date} // $revInfo->{filedate} // time(),
       comment => $revInfo->{comment} // $info->{comment} // '',
       author => $revInfo->{author},
       dontlog => 1,
